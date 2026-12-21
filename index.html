@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashutossh Gupta | IoT, Embedded and Product Development Engineer</title>
+<meta name="description" content="Ashutossh Gupta is an IoT, embedded and product development engineer in Mumbai. Firmware, connected devices, UAV systems and flight controllers on STM32, ESP32 and nRF.">
+<meta property="og:title" content="Ashutossh Gupta | IoT, Embedded and Product Development Engineer">
+<meta property="og:description" content="Turning ideas into reality through embedded systems, IoT and intelligent hardware.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D0B'/%3E%3Cpath d='M14 44 L14 20 L32 44 L50 20 L50 44' fill='none' stroke='%23C4BE3C' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F5F6EE;
+    --surface: #FFFFFF;
+    --ink: #12160E;
+    --muted: #566052;
+    --line: #DCE0D0;
+    --signal: #6B6A07;      /* greenish gold */
+    --on-signal: #FFFFFF;
+    --alt: #5B3FD6;         /* orchid violet, the unique accent */
+    --head: "Sora", "Segoe UI", system-ui, sans-serif;
+    --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090D0B;
+      --surface: #0F1613;
+      --ink: #EDF1E4;
+      --muted: #9AA595;
+      --line: #1D2A24;
+      --signal: #C4BE3C;
+      --on-signal: #11130A;
+      --alt: #A78BFF;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Site-wide PCB trace background */
+  .bg-pcb {
+    position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 85% 5%, #000, rgba(0, 0, 0, .4));
+            mask-image: radial-gradient(ellipse 90% 80% at 85% 5%, #000, rgba(0, 0, 0, .4));
+  }
+  .bg-pcb .t { fill: none; stroke: color-mix(in srgb, var(--signal) 20%, var(--line)); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Header */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+  .brand { font: 600 1rem var(--head); text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; align-items: center; gap: 1.5rem; }
+  .top nav a { text-decoration: none; color: var(--muted); font-size: .94rem; font-weight: 500; }
+  .top nav a:hover { color: var(--ink); }
+  .top nav a.cta { color: var(--on-signal); background: var(--signal); padding: .45rem 1rem; border-radius: 999px; font-weight: 600; }
+  .top nav a.cta:hover { color: var(--on-signal); opacity: .88; }
+
+  /* Hero */
+  .hero { position: relative; padding: 5rem 0 5.5rem; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(460px circle at var(--mx, 72%) var(--my, 32%), color-mix(in srgb, var(--signal) 12%, transparent), transparent 70%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: center; }
+  h1 { font: 700 clamp(2.8rem, 6.4vw, 4.9rem)/1.02 var(--head); letter-spacing: -0.035em; margin: 0 0 1.25rem; }
+  .role { font: 400 clamp(1.2rem, 2.3vw, 1.55rem)/1.35 var(--head); color: var(--signal); margin: 0 0 1.25rem; letter-spacing: -0.01em; max-width: 34rem; }
+  .lead { font-size: 1.12rem; max-width: 33rem; color: var(--muted); margin: 0 0 .5rem; }
+  .where { color: var(--muted); margin: 0 0 1.25rem; }
+  .tags { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; font-weight: 600; background: var(--surface); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn { display: inline-block; padding: .75rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: .97rem; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+  .btn:hover { border-color: var(--signal); }
+  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .btn.primary:hover { opacity: .88; }
+
+  .portrait { justify-self: end; width: min(100%, 290px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 32px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .55); }
+
+  /* Sections */
+  .sec { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+  .sec h2 { font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--head); letter-spacing: -0.025em; margin: 0 0 .6rem; }
+  .sec .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
+  #skills h2 { margin-bottom: 2rem; }
+
+  /* Focus areas */
+  .focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .focus h3 { font: 600 1.15rem var(--head); margin: 0 0 .5rem; padding-top: 1rem; border-top: 2px solid var(--signal); }
+  .focus p { margin: 0 0 .75rem; color: var(--muted); }
+  .focus p:last-child { margin-bottom: 0; }
+
+  /* Featured work */
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+  .panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem; transition: border-color .2s, transform .2s ease-out; }
+  .panel:hover { border-color: color-mix(in srgb, var(--signal) 60%, var(--line)); }
+  .panel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--signal) 16%, transparent), transparent 65%); }
+  .panel:hover::before { opacity: 1; }
+  .panel > * { position: relative; }
+  .panel .tag { font-size: .88rem; color: var(--alt); font-weight: 600; margin: 0 0 .75rem; }
+  .panel .tag a { text-decoration: none; }
+  .panel .tag a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .panel h3 { font: 600 1.35rem/1.25 var(--head); letter-spacing: -0.015em; margin: 0 0 .75rem; }
+  .panel p { margin: 0 0 .75rem; color: var(--muted); }
+  .panel .stack { color: var(--ink); font-size: .92rem; margin: 1rem 0 0; }
+
+  .more h3.label { font: 600 1.05rem var(--head); margin: 0 0 1rem; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+  .item { border-top: 1px solid var(--line); padding: 1rem 0 1.25rem; }
+  .item h4 { font: 600 1.05rem var(--head); margin: 0 0 .3rem; }
+  .item p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* Experience */
+  .job { position: relative; border-left: 1px solid var(--line); margin-left: 4px; padding: 0 0 2.75rem 1.9rem; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--alt); }
+  .when { margin: 0 0 .1rem; color: var(--muted); font-size: .92rem; }
+  .job h3 { font: 600 1.25rem/1.3 var(--head); letter-spacing: -0.01em; margin: 0; }
+  .org { margin: .1rem 0 .9rem; color: var(--muted); }
+  .org a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 600; }
+  .org a:hover { color: var(--signal); }
+  .job ul { margin: 0; padding-left: 1.1rem; max-width: 66ch; }
+  .job li { margin-bottom: .55rem; }
+  .job li::marker { color: var(--signal); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
+  .group { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .group h3 { display: flex; align-items: center; gap: .65rem; font: 600 1.05rem var(--head); margin: 0 0 .9rem; }
+  .group h3::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--signal); flex: none; }
+  .group:nth-child(even) h3::before { background: var(--alt); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips li { padding: .35rem .85rem; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; font-size: .93rem; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .chips li:hover { border-color: var(--signal); transform: translateY(-2px); box-shadow: 0 6px 16px -8px var(--signal); }
+
+  /* Education */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu > div { border-left: 2px solid var(--alt); padding-left: 1rem; }
+  .edu h3 { font: 600 1.05rem/1.35 var(--head); margin: 0 0 .25rem; }
+  .edu p { margin: 0; color: var(--muted); }
+  .spoken { margin: 2rem 0 0; color: var(--muted); }
+  .spoken strong { font: 600 1rem var(--head); color: var(--ink); margin-right: .75rem; }
+
+  /* Contact */
+  .mail { display: inline-block; font: 700 clamp(1.4rem, 4.2vw, 2.6rem)/1.15 var(--head); letter-spacing: -0.025em; text-decoration: none; word-break: break-all; border-bottom: 3px solid var(--signal); padding-bottom: .15rem; }
+  .mail:hover { color: var(--signal); }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.75rem; color: var(--muted); }
+  .links a { color: var(--ink); font-weight: 600; text-decoration-color: var(--signal); text-underline-offset: 4px; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .portrait { justify-self: start; width: min(100%, 230px); order: -1; }
+    .focus { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 0 4rem; }
+    .list, .edu, .skills { grid-template-columns: 1fr; }
+    .top nav a:not(.cta) { display: none; }
+    .sec { padding: 3.5rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .portrait, .panel, .chips li { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-pcb" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="pcb" width="240" height="240" patternUnits="userSpaceOnUse">
+      <path class="t" d="M30 40H90L120 70H210"/>
+      <circle class="t" cx="30" cy="40" r="4"/>
+      <circle class="t" cx="210" cy="70" r="4"/>
+      <path class="t" d="M60 130V180L90 210H190"/>
+      <circle class="t" cx="60" cy="130" r="4"/>
+      <circle class="t" cx="190" cy="210" r="4"/>
+      <path class="t" d="M150 130H200V160"/>
+      <circle class="t" cx="200" cy="160" r="3"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#pcb)"/>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Ashutossh Gupta</a>
+    <nav aria-label="Sections">
+      <a href="#focus">Focus</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ashutossh Gupta</h1>
+        <p class="role">Turning ideas into reality through embedded systems, IoT and intelligent hardware.</p>
+        <p class="lead">From concept and circuit design to firmware, connectivity and working prototypes — I bring products to life.</p>
+        <p class="where">Based in Mumbai, India.</p>
+        <ul class="tags" aria-label="Areas of work">
+          <li>Embedded systems</li>
+          <li>IoT</li>
+          <li>Product development</li>
+          <li>UAV and drones</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="mailto:ashutosshguptaa24@gmail.com">Email me</a>
+          <a class="btn" href="tel:+918828024249">Call me</a>
+        </div>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="profile.jpg" width="720" height="720" alt="Portrait of Ashutossh Gupta">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="focus">
+    <div class="wrap">
+      <h2>What I do</h2>
+      <p class="sub">Over two years across the full product stack, from the circuit board to the data it sends.</p>
+      <div class="focus">
+        <div>
+          <h3>IoT systems</h3>
+          <p>Connected devices that measure, communicate and report. BLE, WiFi, LoRa and ELRS links, cloud dashboards, and AI models that turn sensor data into predictions.</p>
+        </div>
+        <div>
+          <h3>Embedded firmware</h3>
+          <p>Real-time firmware in Embedded C and C++ on STM32, ESP32 and nRF, including flight controllers and sensor fusion for UAVs.</p>
+        </div>
+        <div>
+          <h3>Product development</h3>
+          <p>Schematics, PCB assembly, prototyping, debugging and validation. I own the work from first prototype to a stable, deployed product.</p>
+          <p>I successfully developed the flight controller and ESC system that completes the drone ecosystem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="sub">Featured builds from Vimana Engineering and Space &amp; Tech Engg LLP, followed by earlier projects.</p>
+
+      <div class="featured">
+        <article class="panel">
+          <p class="tag">IoT prototype, <a href="https://vimana.co.in" target="_blank" rel="noopener">Vimana Engineering</a></p>
+          <h3>Sewing machine stitch count and power monitor</h3>
+          <p>A prototype that counts stitches and measures the power consumption of each sewing machine.</p>
+          <p>The figures give a factory live production data per machine, which supports labour cost analysis and production capacity planning.</p>
+          <p class="stack">Stitch counting, power metering, production analytics</p>
+        </article>
+        <article class="panel">
+          <p class="tag">Embedded and product development, <a href="https://www.spaceandtechengineerings.com/" target="_blank" rel="noopener">Space &amp; Tech Engg LLP</a></p>
+          <h3>Indigenous flight controller for standard and FPV drones</h3>
+          <p>I developed an indigenous flight controller for both standard and FPV drones.</p>
+          <p>It was successfully demonstrated to the Indian Army in Deolali, Nashik.</p>
+          <p class="stack">Flight controller, FPV, UAV firmware</p>
+        </article>
+      </div>
+
+      <div class="more">
+        <h3 class="label">Earlier projects</h3>
+        <div class="list">
+          <div class="item">
+            <h4>Drone ecosystem</h4>
+            <p>Flight controllers, GPS modules, ESCs and ELRS communication, running on ArduPilot and Betaflight.</p>
+          </div>
+          <div class="item">
+            <h4>Seed Plantation UAV</h4>
+            <p>A precision seed-dropping mechanism for UAV-based agriculture.</p>
+          </div>
+          <div class="item">
+            <h4>Fire Fighting Robot</h4>
+            <p>An autonomous, microcontroller-based robot that detects and puts out fires.</p>
+          </div>
+          <div class="item">
+            <h4>Smart Mirror</h4>
+            <p>A Raspberry Pi display showing temperature, news and calendar updates.</p>
+          </div>
+          <div class="item">
+            <h4>RFID Attendance System</h4>
+            <p>A microcontroller-based attendance system with server-side logging and an application interface.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Most recent first.</p>
+
+      <article class="job">
+        <p class="when">Jun 2026 to Aug 2026</p>
+        <h3>IoT Engineer Consultant</h3>
+        <p class="org"><a href="https://vimana.co.in" target="_blank" rel="noopener">Vimana Engineering</a></p>
+        <ul>
+          <li>Developed a sewing machine monitoring prototype that records stitch counts and power consumption for each machine, giving visibility into labour cost and production capacity.</li>
+          <li>Wrote firmware for nRF-based tags worn by goats and cows to capture their vitals, and integrated AI models that forecast vitals and health for the next 7 days.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <p class="when">Aug 2023 to Apr 2026</p>
+        <h3>Embedded System Engineer</h3>
+        <p class="org"><a href="https://www.spaceandtechengineerings.com/" target="_blank" rel="noopener">Space &amp; Tech Engg LLP</a>, Nashik</p>
+        <ul>
+          <li>Developed the indigenous flight controller for standard and FPV drones, and successfully demonstrated it to the Indian Army in Deolali, Nashik.</li>
+          <li>Designed and built a complete drone ecosystem: flight controllers, GPS modules, ESCs and ELRS-based communication, covering both hardware design and firmware.</li>
+          <li>Integrated and deployed ArduPilot and Betaflight based solutions, reaching about 60% better performance, reliability and efficiency than generic market alternatives.</li>
+          <li>Wrote real-time firmware in Embedded C, C++ and MATLAB across several hardware platforms, with deterministic behaviour.</li>
+          <li>Led instrumentation, integration, debugging and validation of hardware and software, which improved interoperability and cut integration issues.</li>
+          <li>Managed firmware deployment and fixed critical bugs, lowering failure rates and improving product stability.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <p class="when">May 2023 to Jul 2023</p>
+        <h3>Embedded Software Intern</h3>
+        <p class="org"><a href="https://trunexa.com" target="_blank" rel="noopener">Trunexa</a>, Navi Mumbai</p>
+        <ul>
+          <li>Built and deployed an application with Qt Creator in a Yocto-based Embedded Linux environment.</li>
+          <li>Used the Yocto Project to create and customise Linux images, manage packages and tune system configuration, with cross-compilation toolchains and deployment to target hardware.</li>
+          <li>Handled integration, debugging and validation between the software and the hardware.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <p class="when">Jan 2022</p>
+        <h3>IoT Engineer Intern</h3>
+        <p class="org">Lissom Technologies, Pune</p>
+        <ul>
+          <li>Programmed the ESP8266 with the Arduino framework for IoT applications.</li>
+          <li>Sent data over WiFi to Adafruit IO for real-time monitoring and cloud integration.</li>
+          <li>Debugged, tested and optimised the firmware to reduce latency and improve network reliability.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <p class="when">May 2019 to Jun 2019</p>
+        <h3>PCB Assembly Intern</h3>
+        <p class="org">Concept Electronics, Mumbai</p>
+        <ul>
+          <li>Assembled and soldered PCBs and integrated circuits, with accurate component placement.</li>
+          <li>Supported testing of Atmel microcontroller systems, including firmware validation and hardware bring-up.</li>
+          <li>Troubleshot and maintained electronic components and circuits.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="group">
+          <h3>Firmware and code</h3>
+          <ul class="chips"><li>Embedded C</li><li>C++</li><li>Python</li><li>MATLAB</li><li>Embedded firmware</li><li>Real-time systems</li></ul>
+        </div>
+        <div class="group">
+          <h3>Microcontrollers and boards</h3>
+          <ul class="chips"><li>STM32</li><li>ESP32</li><li>nRF</li><li>Atmel</li><li>Raspberry Pi</li></ul>
+        </div>
+        <div class="group">
+          <h3>IoT and connectivity</h3>
+          <ul class="chips"><li>BLE</li><li>WiFi</li><li>LoRa</li><li>ELRS</li><li>Adafruit IO</li><li>AI integration</li></ul>
+        </div>
+        <div class="group">
+          <h3>Drones and flight control</h3>
+          <ul class="chips"><li>ArduPilot</li><li>Betaflight</li><li>Flight controllers</li><li>ESCs</li><li>GPS modules</li><li>Sensor fusion</li></ul>
+        </div>
+        <div class="group">
+          <h3>Hardware and product development</h3>
+          <ul class="chips"><li>Schematic design</li><li>Circuit design</li><li>PCB assembly</li><li>Prototyping</li><li>Datasheet analysis</li><li>Hardware debugging</li><li>Validation</li></ul>
+        </div>
+        <div class="group">
+          <h3>Tools and simulation</h3>
+          <ul class="chips"><li>STM32CubeIDE</li><li>PlatformIO</li><li>Visual Studio</li><li>Proteus</li><li>EasyEDA</li><li>Fusion360</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <p class="sub">Electronics and telecommunication, from diploma to degree.</p>
+      <div class="edu">
+        <div>
+          <h3>K J Somaiya Institute of Engineering and Information Technology</h3>
+          <p>Electronics and Telecommunication, CGPA 8.5</p>
+        </div>
+        <div>
+          <h3>Vidyalankar Polytechnic</h3>
+          <p>Diploma in Electronics and Telecommunication, 89%</p>
+        </div>
+      </div>
+      <p class="spoken"><strong>Languages</strong>English, Hindi, Marathi</p>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Have an IoT, firmware or product build in mind? Email or call me.</p>
+      <a class="mail" href="mailto:ashutosshguptaa24@gmail.com">ashutosshguptaa24@gmail.com</a>
+      <div class="links">
+        <a href="tel:+918828024249">Call: +91 88280 24249</a>
+        <a href="https://www.linkedin.com/in/ashutossh-gupta-815105247" target="_blank" rel="noopener">LinkedIn: Ashutossh Gupta</a>
+        <a href="https://github.com/Ashutossh24" target="_blank" rel="noopener">GitHub: Ashutossh24</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Ashutossh Gupta. Mumbai, India.</div>
+</footer>
+
+<script>
+(function () {
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduce || !fine) return;
+
+  // Hero: mouse spotlight and a slight 3D tilt of the portrait
+  var hero = document.querySelector('.hero');
+  var portrait = document.getElementById('portrait');
+  if (hero && portrait) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty('--mx', x + 'px');
+      hero.style.setProperty('--my', y + 'px');
+      var nx = x / r.width - 0.5, ny = y / r.height - 0.5;
+      portrait.style.transform = 'perspective(900px) rotateX(' + (-ny * 8).toFixed(2) + 'deg) rotateY(' + (nx * 10).toFixed(2) + 'deg)';
+    });
+    hero.addEventListener('pointerleave', function () { portrait.style.transform = ''; });
+  }
+
+  // Work cards: mouse highlight and slight 3D tilt
+  document.querySelectorAll('.panel').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty('--mx', x + 'px');
+      el.style.setProperty('--my', y + 'px');
+      el.style.transform = 'perspective(800px) rotateX(' + (((y / r.height) - 0.5) * -6).toFixed(2) + 'deg) rotateY(' + (((x / r.width) - 0.5) * 8).toFixed(2) + 'deg)';
+    });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  });
+})();
+</script>
+</body>
+</html>
